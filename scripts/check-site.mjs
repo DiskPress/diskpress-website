@@ -19,7 +19,7 @@ const appStore = 'https://apps.apple.com/app/apple-store/id6800504458?pt=1276278
 const iosAppStore = 'https://apps.apple.com/app/apple-store/id6814957268?pt=127627850&ct=www&mt=8';
 const setapp = 'https://setapp.com/apps/diskpress';
 const appBundle = 'https://apps.apple.com/app-bundle/apple-store/id6811364083?pt=127627850&ct=diskpress.app&mt=8';
-const trioBundle = 'https://apps.apple.com/app-bundle/apple-store/id6824053957?pt=127627850&ct=www&mt=8';
+const trioBundle = 'https://apps.apple.com/app-bundle/apple-store/id6824053957?pt=127627850&ct=diskpress.app&mt=8';
 const siteConfig = await readFile(new URL('../src/consts.ts', import.meta.url), 'utf8');
 const availabilitySetting = siteConfig.match(/export const APP_STORE_AVAILABLE = (true|false);/);
 assert.ok(availabilitySetting, 'Availability must be an explicit shared build-time setting');

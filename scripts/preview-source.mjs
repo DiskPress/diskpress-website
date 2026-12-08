@@ -72,7 +72,7 @@ async function compile(file) {
   const component=vm.runInNewContext(result.outputText,{...shared,...images,rawScripts});
   return props=>component({props:props||{},url:new URL(currentPath,'https://diskpress.app'),site:new URL('https://diskpress.app')});
 }
-for(const name of ['AppearanceControl','LanguageControl','DownloadLink','DownloadOptions','IosDownload','CodeBlock','FaqList']) shared[name]=await compile(`src/components/${name}.astro`);
+for(const name of ['AppearanceControl','LanguageControl','DownloadLink','DownloadOptions','IosDownload','TrioBundle','CodeBlock','FaqList']) shared[name]=await compile(`src/components/${name}.astro`);
 shared.SiteLayout=await compile('src/layouts/SiteLayout.astro');
 shared.DocumentLayout=await compile('src/layouts/DocumentLayout.astro');
 const styles=(await Promise.all(['global','content','ios'].map(name=>read(`src/styles/${name}.css`)))).join('\n');

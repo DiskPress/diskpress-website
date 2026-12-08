@@ -6,6 +6,7 @@ import { splitLocale } from '../i18n/routes.mjs';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import DownloadOptions from '../components/DownloadOptions.astro';
 import IosDownload from '../components/IosDownload.astro';
+import TrioBundle from '../components/TrioBundle.astro';
 import CodeBlock from '../components/CodeBlock.astro';
 import FaqList from '../components/FaqList.astro';
 import { featuredQuestions } from '../data/faq';
@@ -256,5 +257,6 @@ const iosOverview = getScreenshot('diskpress-for-files-overview', locale);
       </article>
     </div>
     <p class="fine">Separate apps for Mac and iPhone or iPad. Savings vary by file, settings, and filesystem.</p>
+    <TrioBundle />
   </section>
 </SiteLayout>

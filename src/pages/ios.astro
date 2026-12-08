@@ -4,6 +4,7 @@ import { getScreenshot } from '../data/screenshots';
 import { splitLocale } from '../i18n/routes.mjs';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import IosDownload from '../components/IosDownload.astro';
+import TrioBundle from '../components/TrioBundle.astro';
 import FaqList from '../components/FaqList.astro';
 import { iosQuestions } from '../data/faq';
 import { DEVELOPER_URL, APP_STORE_AVAILABLE, IOS_APP_STORE_AVAILABLE, STORAGE_SAVER_TRIO_URL } from '../consts';
@@ -135,5 +136,5 @@ const filecopy = getScreenshot('diskpress-for-files-filecopy', locale);
   </section>
 
   <section class="section faq-section"><div class="wrap home-faq-grid"><div class="section-heading"><p class="eyebrow">Before you start</p><h2>A few useful<br />answers.</h2><a class="text-link" href="/support/">Contact support</a></div><FaqList questions={iosQuestions} /></div></section>
-  <section class="section wrap closing-section"><h2>Keep more of what matters.</h2><p class="lead">DiskPress for Files for iPhone and iPad.</p><IosDownload /><a class="text-link" href="/#mac-download">Looking for DiskPress for Mac?</a></section>
+  <section class="section wrap closing-section"><h2>Keep more of what matters.</h2><p class="lead">DiskPress for Files for iPhone and iPad.</p><IosDownload /><TrioBundle /><a class="text-link" href="/#mac-download">Looking for DiskPress for Mac?</a></section>
 </SiteLayout>

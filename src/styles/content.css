@@ -87,6 +87,11 @@
   .bundle-purchase { display: grid; justify-items: start; gap: 12px; min-width: 0; }
   .bundle-purchase .download-link { max-width: 100%; }
   .bundle-purchase svg { flex: none; }
+  .trio-offer { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: 24px; width: 100%; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); text-align: left; }
+  .trio-offer-copy, .trio-offer-action { display: grid; justify-items: start; gap: 12px; min-width: 0; }
+  .trio-offer p:not(.eyebrow) { color: var(--muted); }
+  .trio-offer .text-link { max-width: 100%; }
+  .trio-offer .text-link::after { flex: none; }
   .companion-app-link { justify-self: start; max-width: 100%; gap: 12px; }
   .companion-app-link img { width: 56px; height: 56px; flex: none; }
   .companion-app-link span { min-width: 0; }
@@ -170,6 +175,7 @@
     .menu-copy { gap: 24px; } .menu-visual { margin-inline: auto; }
     .companion-panel { padding: 24px; } .companion-section { padding-block: 0; }
     .companion-panel > .bundle-options { grid-template-columns: 1fr; }
+    .trio-offer { grid-template-columns: 1fr; }
     .control-grid { gap: 24px; } .control-grid article { padding-top: 20px; }
     .screenshot-grid { grid-template-columns: 1fr; margin-top: 24px; }
     .screenshot-figure { grid-row: auto; grid-template-rows: auto auto; }

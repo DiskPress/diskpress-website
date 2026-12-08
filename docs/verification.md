@@ -1,5 +1,13 @@
 # DiskPress website verification
 
+## Storage Saver Trio download panels on December 8, 2026
+
+Added a shared Storage Saver Trio panel beside the final download choices on the homepage and iOS product page. It names App Archiver, DiskPress, and DiskPress for Files and describes their respective platforms. Updated the shared Trio URL to the supplied `ct=diskpress.app` attribution, including the existing comparison, FAQ, and terms links. Added four directly authored messages in all six supported languages. Published changelog posts are unchanged.
+
+TypeScript, JavaScript syntax, changelog preservation, and whitespace checks passed. The plain-JavaScript source preview structurally checked all 70 page variants and 56 sitemap URLs. Browser geometry checks covered both product pages in all seven languages at a 320 pixel CSS viewport, with no page or panel overflow. Desktop review confirmed the panel's 24 pixel padding and gap, equal platform-card heights, and the correct bundle destination. Light and dark desktop views were visually reviewed. No browser console errors were observed.
+
+Verification used current templates and CSS through the source preview. It does not validate a fresh Astro production bundle or Cloudflare deployment output.
+
 ## Official store badges on November 2, 2026
 
 Replaced both custom Setapp download buttons with the supplied official badge using app ID 2085, vendor ID 1651, and the dark theme. Its async script loads once per homepage, including localized homepages. Setapp stays below the primary App Store actions with the existing one-time purchase explanation. The badge reserves 150 by 60 pixels and supplies a normal link if the script is unavailable. The homepage's narrow layout centers the badge when it wraps above its explanation.

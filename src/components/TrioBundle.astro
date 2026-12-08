@@ -1,0 +1,14 @@
+---
+import { APP_STORE_AVAILABLE, IOS_APP_STORE_AVAILABLE, STORAGE_SAVER_TRIO_URL } from '../consts';
+---
+{APP_STORE_AVAILABLE && IOS_APP_STORE_AVAILABLE && <aside class="trio-offer" aria-label="Storage Saver Trio">
+  <div class="trio-offer-copy">
+    <p class="eyebrow">All three apps. One bundle.</p>
+    <h3>Storage Saver Trio</h3>
+    <p>App Archiver for Mac apps, DiskPress for Mac files, and DiskPress for Files for local files on iPhone and iPad.</p>
+  </div>
+  <div class="trio-offer-action">
+    <a class="text-link" href={STORAGE_SAVER_TRIO_URL}>View Storage Saver Trio</a>
+    <p class="fine">See pricing and availability on the App Store.</p>
+  </div>
+</aside>}
