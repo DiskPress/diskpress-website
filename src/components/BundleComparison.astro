@@ -4,10 +4,14 @@ import { APP_STORE_AVAILABLE, IOS_APP_STORE_AVAILABLE, STORAGE_SAVER_DUO_URL, ST
 interface Props { idPrefix?: string; }
 const { idPrefix = '' } = Astro.props;
 
-const macApps = ['DiskPress', 'App Archiver'];
+const macApps = [
+  { name: 'DiskPress', description: 'Automatically compress and deduplicate files in selected Mac folders.' },
+  { name: 'App Archiver', description: 'Compress installed Mac apps or archive the ones you rarely use.' },
+];
+const iosApp = { name: 'DiskPress for Files', description: 'Compress and deduplicate local files in the Files app on iPhone and iPad.' };
 const bundles = [
   { key: 'duo', name: 'Storage Saver Duo', devices: 'Two apps for Mac', apps: macApps, action: 'View Duo', url: STORAGE_SAVER_DUO_URL },
-  { key: 'trio', name: 'Storage Saver Trio', devices: 'Mac, iPhone, and iPad', apps: [...macApps, 'DiskPress for Files'], action: 'View Trio', url: STORAGE_SAVER_TRIO_URL },
+  { key: 'trio', name: 'Storage Saver Trio', devices: 'Mac, iPhone, and iPad', apps: [...macApps, iosApp], action: 'View Trio', url: STORAGE_SAVER_TRIO_URL },
 ];
 ---
 {APP_STORE_AVAILABLE && <div class="bundle-comparison" id={`${idPrefix}bundles`} role="group" aria-label="Storage saver bundles">
@@ -16,7 +20,14 @@ const bundles = [
       <article class="bundle-card" aria-labelledby={`${idPrefix}${bundle.key}-heading`} id={bundle.key === 'trio' ? `${idPrefix}storage-saver-trio` : undefined}>
         <h3 id={`${idPrefix}${bundle.key}-heading`}>{bundle.name}</h3>
         <p class="eyebrow">{bundle.devices}</p>
-        <ul>{bundle.apps.map(app => <li>{app}</li>)}</ul>
+        <dl>
+          {bundle.apps.map(app => (
+            <div>
+              <dt>{app.name}</dt>
+              <dd>{app.description}</dd>
+            </div>
+          ))}
+        </dl>
         <a class="bundle-link" href={bundle.url} aria-describedby={`${idPrefix}${bundle.key}-heading`}>{bundle.action}</a>
       </article>
     ))}

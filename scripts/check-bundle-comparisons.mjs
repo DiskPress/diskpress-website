@@ -24,8 +24,13 @@ export function verifyBundleComparisons(pages, { duo, trio }) {
       for (const [index, { name, apps, url }] of bundles.entries()) {
         const children = cards[index].children;
         assert.equal(children.find(child => child.tag === 'h3')?.children[0]?.raw, name, page + ' bundle name');
-        const list = children.find(child => child.tag === 'ul');
-        assert.deepEqual(list?.children.filter(child => child.tag === 'li').map(item => item.children[0].raw), apps, page + ' apps included in ' + name);
+        const list = children.find(child => child.tag === 'dl');
+        const entries = list?.children.filter(child => child.tag === 'div') ?? [];
+        assert.deepEqual(entries.map(entry => entry.children.find(child => child.tag === 'dt')?.children[0]?.raw), apps, page + ' apps included in ' + name);
+        for (const entry of entries) {
+          const description = entry.children.find(child => child.tag === 'dd');
+          assert.ok(description?.children.some(child => child.tag === '#text' && child.raw.trim()), page + ' app description in ' + name);
+        }
         assert.equal(children.find(child => child.tag === 'a')?.attrs.href, url, page + ' App Store listing for ' + name);
       }
     }
