@@ -14,6 +14,7 @@ import catalogs from '../src/i18n/catalogs.mjs';
 import { writeLocalizedNotFound } from '../src/i18n/build.mjs';
 import { readLocalizedPages } from './check-localized-site.mjs';
 import { verifySetappPurchase } from './check-setapp-purchase.mjs';
+import { verifyBundleComparisons } from './check-bundle-comparisons.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = file => readFile(path.join(root, file), 'utf8');
@@ -72,7 +73,7 @@ async function compile(file) {
   const component=vm.runInNewContext(result.outputText,{...shared,...images,rawScripts});
   return props=>component({props:props||{},url:new URL(currentPath,'https://diskpress.app'),site:new URL('https://diskpress.app')});
 }
-for(const name of ['AppearanceControl','LanguageControl','DownloadLink','DownloadOptions','IosDownload','TrioBundle','CodeBlock','FaqList']) shared[name]=await compile(`src/components/${name}.astro`);
+for(const name of ['AppearanceControl','LanguageControl','DownloadLink','DownloadOptions','IosDownload','BundleComparison','CodeBlock','FaqList']) shared[name]=await compile(`src/components/${name}.astro`);
 shared.SiteLayout=await compile('src/layouts/SiteLayout.astro');
 shared.DocumentLayout=await compile('src/layouts/DocumentLayout.astro');
 const styles=(await Promise.all(['global','content','ios'].map(name=>read(`src/styles/${name}.css`)))).join('\n');
@@ -101,6 +102,10 @@ await mkdir(path.join(root,'.wrangler/qa/localization'),{recursive:true});
 for(const[name,entries]of Object.entries(groups)) await writeFile(path.join(root,`.wrangler/qa/localization/${name}.json`),JSON.stringify(Object.fromEntries(entries),null,2)+'\n');
 console.log('Extracted source messages '+messages.size+' across '+english.size+' pages. '+Object.entries(groups).map(([name,items])=>name+'='+items.length).join(', '));
 if(process.env.DISKPRESS_EXTRACT_ONLY) process.exit(0);
+verifyBundleComparisons(pages, {
+  duo: constants.APP_STORE_AVAILABLE && constants.STORAGE_SAVER_DUO_URL,
+  trio: constants.APP_STORE_AVAILABLE && constants.IOS_APP_STORE_AVAILABLE && constants.STORAGE_SAVER_TRIO_URL,
+});
 verifySetappPurchase(english);
 console.log('Verified standalone Setapp purchase information across downloads, FAQ, support, privacy, and terms.');
 for(const[route,html]of pages){

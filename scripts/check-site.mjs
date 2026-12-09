@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import { verifyChangelog } from './check-changelog.mjs';
 import { readLocalizedPages } from './check-localized-site.mjs';
 import { verifySetappPurchase } from './check-setapp-purchase.mjs';
+import { verifyBundleComparisons } from './check-bundle-comparisons.mjs';
 import { localeCodes, localePath, translatedLocales } from '../src/i18n/routes.mjs';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -402,18 +403,14 @@ for (const phrase of ['Linked App option', 'Show Progress', 'File metadata canno
 const bundleSection = homepage.match(/<section\b[^>]*id="storage-saver-duo"[^>]*>[\s\S]*?<\/section>/)?.[0];
 if (appStoreAvailable)
 {
-    assert.ok(bundleSection?.includes('DiskPress for Mac and App Archiver together at a reduced price compared with buying them separately') && decode(bundleSection).includes(`href="${appBundle}"`), 'The companion section must explain the discounted Mac bundle and link to its exact listing');
-    assert.ok(bundleSection.includes('Get Storage Saver Duo') && bundleSection.includes('current pricing and system requirements'), 'The bundle section must direct visitors to current App Store details');
+    assert.ok(bundleSection?.includes('Storage Saver Duo costs less than buying the two Mac apps separately') && decode(bundleSection).includes(`href="${appBundle}"`), 'The companion section must explain the discounted Mac bundle and link to its listing');
+    assert.ok(bundleSection.includes('current pricing and system requirements'), 'The comparison must direct visitors to current App Store details');
     const priceAnswer = documents.get('/faq/').match(/<details\b[^>]*id="download-price"[^>]*>[\s\S]*?<\/details>/)?.[0];
     assert.ok(priceAnswer?.includes('Storage Saver Duo') && decode(priceAnswer).includes(`href="${appBundle}"`) && priceAnswer.includes('includes both Mac apps at a reduced price'), 'The pricing FAQ must include the Mac bundle alongside the standalone download');
 }
 if (appStoreAvailable && iosAppStoreAvailable)
 {
-    const trioCard = bundleSection.match(/<article\b[^>]*id="storage-saver-trio"[^>]*>[\s\S]*?<\/article>/)?.[0];
-    assert.ok(trioCard?.includes('Get Storage Saver Trio') && decode(trioCard).includes(`href="${trioBundle}"`), 'Trio must sit beside Duo and link to the supplied bundle');
-    assert.ok(trioCard.includes('DiskPress for Mac, App Archiver for Mac, and DiskPress for Files for iPhone and iPad'), 'Trio must name all three apps and their platforms');
-    assert.equal((bundleSection.match(/class="bundle-card"/g) || []).length, 2, 'The bundle comparison must have separate Duo and Trio cards');
-    assert.ok(trioCard.includes('current pricing and system requirements'), 'Trio must send readers to current store details rather than hard-code a price');
+    assert.ok(bundleSection.includes('id="storage-saver-trio"'), 'Keep the public fragment for the Trio option');
     for (const route of ['/ios/', '/faq/', '/terms-of-service/'])
         assert.ok(decode(documents.get(route)).includes(`href="${trioBundle}"`), `${route} must explain and link the cross-platform bundle`);
     for (const id of ['download-price', 'ios-availability'])
@@ -642,8 +639,6 @@ assert.ok(iosPage.includes('role="region" aria-label="Mac and iPhone or iPad fea
 assert.ok(iosPage.includes('scope="row"') && iosPage.includes('scope="col"'), 'The comparison needs accessible row and column headers');
 assert.ok(iosPage.includes('adds storage writes') && iosPage.includes('independent backup'), 'iOS safety guidance must cover storage writes and backups');
 assert.ok(homepage.includes('id="mac-download"') && homepage.includes('class="platform-downloads"'), 'The homepage needs both a Mac target and the shared platform choice');
-if (appStoreAvailable)
-    assert.ok(homepage.includes('Mac app bundle, separate from DiskPress for Files'), 'Duo must not imply iOS access');
 assert.ok(documents.get('/cli/').includes('DiskPress for Files for iPhone and iPad</a> has no CLI'), 'The CLI documentation must be Mac-specific');
 assert.ok(integrityPage.includes('instructions apply to DiskPress for Mac only'), 'The direct-only recovery route must not tell iOS users to remove a Mac app bundle');
 for (const route of ['/ios/', '/faq/'])
@@ -730,6 +725,10 @@ let appBundleLinks = 0;
 let trioBundleLinks = 0;
 let assets = 0;
 for (const [route, html] of await readLocalizedPages(root)) documents.set(route, html);
+verifyBundleComparisons(documents, {
+    duo: appStoreAvailable && appBundle,
+    trio: appStoreAvailable && iosAppStoreAvailable && trioBundle,
+});
 await verifyReleaseMedia(documents);
 // Cloudflare serves the root 404.html through its extensionless URL as well.
 documents.set('/404/', documents.get('/404.html'));
