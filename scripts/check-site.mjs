@@ -161,6 +161,8 @@ for (const route of [...routes, ...unlistedRoutes, '/404.html'])
         assert.ok(panelRules('.screenshot-grid').some(body => body.includes('--screenshot-first-share')), 'Paired captures must allow widths that follow their original aspect ratios');
         assert.ok(panelRules('.screenshot-figure img').some(body => body.includes('width:100%') && body.includes('height:auto')), 'Equal-height screenshot cards must preserve each full image and its original proportions');
         assert.ok(panelRules('.native-feature').some(body => body.includes('grid-template-rows:auto auto 1fr auto')), 'Technique panel notes must retain the bottom inset while the body adapts to the paired content');
+        for (const panel of ['.native-feature', '.savings-stages > li'])
+            assert.ok(panelRules(panel).some(body => body.includes('grid-template-rows:subgrid') && body.includes('grid-row:span 4')), `${panel} must align the four rows when localized headings wrap`);
         for (const selector of ['.hero-visual', '.native-feature', '.savings-example', '.savings-stages > li', '.savings-example-result', '.menu-visual', '.code-block', '.safety-note', '.screenshot-figure', '.companion-panel', '.changelog-list', '.notice', '.help-note', '.support-option', '.appearance-menu', '.faq-list summary', 'th', 'td'])
         {
             const declarations = panelRules(selector);
@@ -455,11 +457,11 @@ for (const [url] of companionVariants)
     assert.equal(icon.toString('ascii', 0, 4), 'RIFF');
     assert.equal(icon.toString('ascii', 8, 12), 'WEBP');
 }
-assert.match(homepage, /<h2>Two techniques\.<br\s*\/?>Working together\.<\/h2>/, 'The homepage must present compression and deduplication as a combined workflow');
-assert.ok(homepage.includes('combines file compression and file deduplication in one optimization workflow'), 'The feature introduction must explain that both techniques work together');
+assert.match(homepage, /<h2>Compress once\.<br\s*\/?>Keep every copy\.<\/h2>/, 'The homepage must explain the benefit of coordinating compression and deduplication');
+assert.ok(homepage.includes('checks for duplicates before compression') && homepage.includes('all five share the compressed data'), 'The feature introduction must explain how sharing avoids redundant compression');
+assert.ok(homepage.includes('in your usual apps, with nothing to unpack'), 'The hero must explain how users open optimized files');
 for (const [route, html] of documents)
     assert.ok(!/Two ways to save|Nothing new to open/.test(html), `${route} must not present the techniques as alternative choices`);
-assert.ok(documents.get('/faq/').includes('both techniques together in one optimization workflow'), 'The FAQ must explain the combined optimization workflow');
 assert.ok(documents.get('/cli/').includes('combine file compression with file deduplication'), 'The CLI guide must explain the combined optimization workflow');
 assert.ok(documents.get('/cli/').includes('Deduplication must be enabled.'), 'The CLI guide must preserve its configuration requirement');
 const cliGuide = documents.get('/cli/');
@@ -517,9 +519,10 @@ assert.ok(cliFaq.includes('respects saved-location modes') && cliFaq.includes('m
 assert.match(homepage, /<h3>File compression<\/h3>/, 'The homepage must name the file compression feature explicitly');
 assert.match(homepage, /<h3>File deduplication<\/h3>/, 'The homepage must name the file deduplication feature explicitly');
 const deduplicationFeature = [...homepage.matchAll(/<article\b[^>]*class="native-feature"[^>]*>[\s\S]*?<\/article>/g) ].map(match => match[0]).find(article => article.includes('<h3>File deduplication</h3>'));
-assert.ok(deduplicationFeature?.includes('DiskPress is not a duplicate file remover.'), 'The feature description must distinguish file deduplication from duplicate deletion');
-assert.ok(deduplicationFeature.includes('APFS copy-on-write clones') && deduplicationFeature.includes('Each file keeps its path.'), 'The feature description must explain storage sharing without removing file paths');
-assert.ok(deduplicationFeature.includes('APFS copy-on-write clones, not hard links') && deduplicationFeature.includes('href="/faq/#clones-vs-hard-links"'), 'The homepage must distinguish clones from hard links and link the detailed comparison');
+assert.ok(deduplicationFeature?.includes('share data without deleting files'), 'The feature description must distinguish file deduplication from duplicate deletion');
+assert.ok(deduplicationFeature.includes('APFS copy-on-write clones') && deduplicationFeature.includes('Edit or delete one copy and the others stay unchanged.'), 'The feature description must explain how copies remain independent');
+assert.ok(deduplicationFeature.includes('without deleting files or creating hard links') && deduplicationFeature.includes('href="/faq/#clones-vs-hard-links"'), 'The homepage must distinguish clones from hard links and link the detailed comparison');
+assert.ok(homepage.includes('If one copy is already compressed, DiskPress can reuse its data'), 'The homepage must explain when DiskPress can skip compression');
 assert.ok(deduplicationFeature.includes('across enabled saved locations') && homepage.includes('extra deduplication savings in folders you already optimized'), 'The homepage must explain cross-location deduplication and the benefit of adding locations');
 const crossLocationAnswer = documents.get('/faq/').match(/<details\b[^>]*id="cross-location-deduplication"[^>]*>[\s\S]*?<\/details>/)?.[0];
 assert.ok(crossLocationAnswer?.includes('across all enabled saved locations, not just within each location') && crossLocationAnswer.includes('same compatible APFS volume'), 'The FAQ must explain cross-location matching without implying cross-volume sharing');
@@ -566,33 +569,42 @@ const linkedAppAnswer = documents.get('/faq/').match(/<details\b[^>]*id="linked-
 assert.ok(linkedAppAnswer?.includes('Linked App option') && linkedAppAnswer.includes('while the selected app is running') && linkedAppAnswer.includes('CLI operations'), 'The FAQ must document Linked App behavior across operation modes');
 const aiDevelopmentAnswer = documents.get('/faq/').match(/<details\b[^>]*id="ai-development"[^>]*>[\s\S]*?<\/details>/)?.[0];
 assert.ok(aiDevelopmentAnswer?.includes('translations, website content, artwork concepts') && aiDevelopmentAnswer.includes('review and test') && aiDevelopmentAnswer.includes('How to Use AI Without Losing Control'), 'The FAQ must explain the developer\'s AI-assisted workflow');
-const originalData = 2 * 100;
-const compressedData = originalData * (1 - 30 / 100);
-const sharedData = compressedData / 2;
+const copies = 5;
+const originalData = copies * 100;
+const sharedData = 70;
+const compressedData = copies * sharedData;
 const savedData = originalData - sharedData;
 const savedPercent = savedData / originalData * 100;
 const savingsExample = homepage.match(/<figure\b[^>]*id="combined-savings"[^>]*>[\s\S]*?<\/figure>/)?.[0];
 assert.ok(savingsExample, 'The homepage must illustrate combined compression and deduplication savings');
 assert.ok(savingsExample.includes('aria-labelledby="savings-example-heading"'), 'The savings illustration must have an accessible caption');
-assert.ok(savingsExample.includes('After compression') && savingsExample.includes('After both techniques'), 'The example must show savings building together rather than selectable modes');
-for (const [stage, megabytes] of [[ 'original', originalData ], [ 'compressed', compressedData ], [ 'combined', sharedData ]])
+for (const [stage, label, megabytes] of [
+    ['original', 'Before optimization', originalData],
+    ['compressed', 'Compression alone', compressedData],
+    ['combined', 'Compressed and shared', sharedData],
+])
 {
     const markup = savingsExample.match(new RegExp(`<li\\b[^>]*data-savings-stage="${stage}"[^>]*>([\\s\\S]*?)<\\/li>`))?.[1];
-    assert.ok(markup?.includes(`>${megabytes} MB</strong>`), `The ${stage} stage must show the calculated storage total`);
+    assert.ok(markup?.includes(label), 'Each total must name the scenario it represents');
+    assert.ok(markup.includes(`>${megabytes} MB</strong>`), `The ${stage} stage must show the calculated storage total`);
     const barWidth = Number(markup.match(/style="width:\s*([\d.]+)%"/)?.[1]);
-    assert.equal(barWidth, megabytes / originalData * 100, `The ${stage} bar must use the original storage as its common scale`);
+    assert.equal(barWidth, megabytes * 100 / originalData, `The ${stage} bar must use the original storage as its common scale`);
 }
+assert.ok(savingsExample.includes('Each folder still has its own editable file.'), 'The example must preserve a file in each folder');
 assert.ok(savingsExample.includes(`${savedData} MB saved.`), 'The example must show the calculated space saved');
 assert.ok(savingsExample.includes(`${savedPercent}% less storage.`), 'The example headline must use the original total as its denominator');
-assert.ok(savingsExample.includes(`${savedData} MB out of ${originalData} MB = `), 'The example must explain its percentage calculation');
+assert.ok(savingsExample.includes(`${savedData} MB out of ${originalData} MB = <strong>${savedPercent}% saved</strong>`), 'The example must explain its percentage calculation');
 assert.ok(savingsExample.includes('not a benchmark or a guarantee'), 'The example must not promise the illustrated result');
 assert.ok(savingsExample.includes('filesystem overhead') && savingsExample.includes('Snapshots'), 'The example must qualify physical storage and free-space estimates');
 assert.ok(homepage.includes('href="/faq/#combined-savings"'), 'The example must link to the detailed savings explanation');
 const savingsAnswer = documents.get('/faq/').match(/<details\b[^>]*id="combined-savings"[^>]*>[\s\S]*?<\/details>/)?.[0];
 assert.ok(savingsAnswer?.includes(`${savedData} MB out of the original ${originalData} MB, or ${savedPercent}%`), 'The FAQ must use the same correct savings calculation');
+assert.ok(savingsAnswer.includes('checks for identical files before compression') && savingsAnswer.includes('reuse an already compressed copy') && savingsAnswer.includes('compress it separately if eligible'), 'The FAQ must explain the order of operations, reuse and the fallback for files that cannot share data');
+assert.ok(savingsAnswer.includes('Compress first') && savingsAnswer.includes('Deduplicate first') && savingsAnswer.includes('can undo the storage sharing'), 'The FAQ must explain the risks of separate passes in either order');
+assert.ok(savingsAnswer.includes(`compression alone would use ${compressedData} MB`) && savingsAnswer.includes(`down to ${sharedData} MB`), 'The FAQ must agree with both storage scenarios');
 assert.ok(savingsAnswer.includes('do not already share storage') && savingsAnswer.includes('metadata and allocation overhead'), 'The FAQ must state the example assumptions');
 for (const example of [savingsExample, savingsAnswer])
-    assert.ok(example.includes('two different enabled saved locations on the same compatible APFS volume'), 'Both savings examples must illustrate file deduplication across locations on one compatible volume');
+    assert.match(example, /saved locations? on the same APFS volume/, 'Both savings examples must illustrate file deduplication across locations on one compatible volume');
 assert.ok(homepage.includes(`href="${developerBlog}">Read Reverse Everything</a>`), 'The homepage blog link must keep its original destination');
 const homepageImages = [...homepage.matchAll(/<img\b[^>]*>/g) ].map(match => match[0]);
 for (const [name, width, height, widths, loading] of screenshotSpecs)
@@ -619,7 +631,7 @@ const iosDetails = (html, id) => html.match(new RegExp(`<details\\b[^>]*id="${id
 assert.ok(iosPage.includes('same native compression and deduplication engine as DiskPress for Mac') && iosPage.includes('No archives to unpack'), 'The iOS page must explain the shared engine and normal file access');
 assert.ok(homepage.includes('same compression and deduplication engine') && homepage.includes('No continuous monitoring or CLI'), 'The homepage must distinguish the shared engine from Mac-only continuous monitoring and CLI');
 assert.ok(homepage.indexOf('id="how-it-works"') < homepage.indexOf('id="cleanup"'), 'The core storage optimization explanation must precede optional cleanup');
-assert.ok(homepage.includes('duplicates use no additional space for that shared data') && homepage.includes('File metadata still uses some space'), 'Shared-data savings must preserve duplicates and qualify filesystem overhead');
+assert.ok(homepage.includes(`All five copies share the same ${sharedData} MB`) && homepage.includes('File metadata still uses some space'), 'Shared-data savings must preserve duplicates and qualify filesystem overhead');
 assert.ok(homepage.includes('Cleanup runs only in locations where you enable it and choose a profile'), 'Cleanup must remain an explicit per-location choice');
 for (const html of [homepage, iosPage])
     assert.ok(html.includes('not photo or video optimization') && /supported local (?:folders|files)/.test(html), 'The iOS introduction must make its local-file purpose and media limitations explicit');

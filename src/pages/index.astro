@@ -36,7 +36,7 @@ const iosOverview = getScreenshot('diskpress-for-files-overview', locale);
     <div class="hero-copy">
       <p class="eyebrow">Native compression and deduplication</p>
       <h1 id="hero-heading">More room.<br /><span>Same files.</span></h1>
-      <p class="lead">Save disk space with native compression and deduplication. Keep every file, open it normally, and store identical file data just once.</p>
+      <p class="lead">DiskPress compresses files in place and lets identical copies share disk space. Open and edit them in your usual apps, with nothing to unpack.</p>
       <div class="hero-download" id="mac-download">
         <DownloadOptions includeIos />
         <p class="fine">Choose your platform. Separate apps for Mac and iPhone or iPad. <a href="/ios/#platforms">Compare the versions</a>.</p>
@@ -57,40 +57,52 @@ const iosOverview = getScreenshot('diskpress-for-files-overview', locale);
     </div>
   </div>
   <section class="section wrap" id="how-it-works">
-    <div class="section-heading"><p class="eyebrow">Built into your Mac. Put to work.</p><h2>Two techniques.<br />Working together.</h2><p class="lead">DiskPress combines file compression and file deduplication in one optimization workflow. Compressible files use fewer bytes, and identical files can share those bytes for even more savings. No archive format. No special reader.</p></div>
+    <div class="section-heading">
+      <p class="eyebrow">How it works</p>
+      <h2>Compress once.<br />Keep every copy.</h2>
+      <p class="lead">Imagine you have the same file in five project folders. DiskPress checks for duplicates before compression, so it can compress one copy and let all five share the compressed data.</p>
+    </div>
     <div class="native-grid">
-      <article class="native-feature"><span class="feature-number">01</span><h3>File compression</h3><p>Lossless native compression stores supported files using fewer bytes. macOS decompresses them as they are read, without changing their contents or making you unpack anything.</p><p class="feature-note">Best for compressible, uncompressed user data.</p></article>
-      <article class="native-feature"><span class="feature-number">02</span><h3>File deduplication</h3><p>DiskPress is not a duplicate file remover. It keeps both files and stores their identical data once, so duplicates use no additional space for that shared data. Matches across enabled saved locations use <a href="/faq/#clones-vs-hard-links">APFS copy-on-write clones, not hard links</a>. Each file keeps its path. Editing or deleting one does not change the other.</p><p class="feature-note">Compatible files on the same APFS volume. File metadata still uses some space. <a href="/faq/#cross-location-deduplication">How locations work together</a>.</p></article>
+      <article class="native-feature">
+        <span class="feature-number">01</span><h3>File deduplication</h3>
+        <p>DiskPress finds identical files across enabled saved locations. <a href="/faq/#clones-vs-hard-links">APFS copy-on-write clones</a> let them share data without deleting files or creating hard links. Edit or delete one copy and the others stay unchanged.</p>
+        <p class="feature-note">Compatible files on the same APFS volume. File metadata still uses some space. <a href="/faq/#cross-location-deduplication">How locations work together</a>.</p>
+      </article>
+      <article class="native-feature">
+        <span class="feature-number">02</span><h3>File compression</h3>
+        <p>DiskPress uses native, lossless compression to save space even if a file has no duplicates. If one copy is already compressed, DiskPress can reuse its data and skip compression for the whole group.</p>
+        <p class="feature-note">macOS decompresses files as you read them. They open normally even after you quit DiskPress.</p>
+      </article>
     </div>
     <figure class="savings-example" id="combined-savings" aria-labelledby="savings-example-heading">
       <figcaption class="savings-example-heading">
         <p class="eyebrow">An illustrative example</p>
-        <h3 id="savings-example-heading">Two files. 65% less storage.</h3>
-        <p>Start with two identical, uncompressed 100 MB files stored separately in two different enabled saved locations on the same compatible APFS volume. Suppose file compression reduces their data by 30%.</p>
+        <h3 id="savings-example-heading">Five copies. 86% less storage.</h3>
+        <p>Suppose each project folder is a saved location on the same APFS volume. Each holds a separate 100 MB copy of a file that compresses to 70 MB.</p>
       </figcaption>
       <ol class="savings-stages" role="list" aria-label="Total physical data storage in this example">
         <li data-savings-stage="original">
           <span class="savings-stage-label">Before optimization</span>
-          <strong class="savings-value">200 MB</strong>
+          <strong class="savings-value">500 MB</strong>
           <div class="savings-bar" aria-hidden="true"><span style="width: 100%"></span></div>
-          <p>100 MB + 100 MB, stored separately.</p>
+          <p>Five copies at 100 MB each.</p>
         </li>
         <li data-savings-stage="compressed">
-          <span class="savings-stage-label">After compression</span>
-          <strong class="savings-value">140 MB</strong>
+          <span class="savings-stage-label">Compression alone</span>
+          <strong class="savings-value">350 MB</strong>
           <div class="savings-bar" aria-hidden="true"><span style="width: 70%"></span></div>
-          <p>70 MB + 70 MB after 30% compression.</p>
+          <p>Five compressed copies would use 70 MB each.</p>
         </li>
         <li data-savings-stage="combined">
-          <span class="savings-stage-label">After both techniques</span>
+          <span class="savings-stage-label">Compressed and shared</span>
           <strong class="savings-value">70 MB</strong>
-          <div class="savings-bar" aria-hidden="true"><span style="width: 35%"></span></div>
-          <p>File deduplication adds to the savings by sharing the same 70 MB of compressed data.</p>
+          <div class="savings-bar" aria-hidden="true"><span style="width: 14%"></span></div>
+          <p>DiskPress compresses once. All five copies share the same 70 MB.</p>
         </li>
       </ol>
       <div class="savings-example-result">
-        <p><strong>130 MB saved.</strong> Both files stay in place and open normally.</p>
-        <p class="savings-equation">130 MB out of 200 MB = <strong>65% saved</strong></p>
+        <p><strong>430 MB saved.</strong> Each folder still has its own editable file.</p>
+        <p class="savings-equation">430 MB out of 500 MB = <strong>86% saved</strong></p>
       </div>
       <p class="savings-example-note">Illustrative data sizes, not a benchmark or a guarantee. Actual savings vary with your files, settings, and filesystem overhead. Snapshots can delay an increase in free space. <a href="/faq/#combined-savings">Understand combined savings</a>.</p>
     </figure>

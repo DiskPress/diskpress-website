@@ -15,6 +15,15 @@
   .savings-example p:not(.eyebrow) { color: var(--muted); }
   .savings-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
   .savings-stages > li { display: grid; grid-template-rows: auto auto auto 1fr; gap: 12px; min-width: 0; padding: 24px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
+  /* Keep descriptions and bars aligned when a translated heading wraps. */
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 781px) {
+      .native-feature { grid-row: span 4; grid-template-rows: subgrid; }
+    }
+    @media (min-width: 901px) {
+      .savings-stages > li { grid-row: span 4; grid-template-rows: subgrid; }
+    }
+  }
   .savings-stage-label { font-size: .9375rem; font-weight: 550; }
   .savings-value { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
   .savings-stages p { font-size: 1rem; }

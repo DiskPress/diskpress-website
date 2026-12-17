@@ -31,13 +31,13 @@
     "Más espacio.{1}{2}Los mismos archivos.{/2}",
     "Більше місця.{1}{2}Ті самі файли.{/2}"
   ],
-  "f5742083ba46": [
-    "通过原生压缩和去重节省磁盘空间。保留每个文件，照常打开，相同的文件数据只存储一份。",
-    "透過原生壓縮與去重節省磁碟空間。保留每個檔案，照常開啟，相同的檔案資料只儲存一份。",
-    "Spare Speicherplatz mit nativer Komprimierung und Deduplizierung. Behalte jede Datei, öffne sie wie gewohnt und speichere identische Dateidaten nur einmal.",
-    "Ahorra espacio en disco con compresión nativa y deduplicación. Conserva todos los archivos, ábrelos normalmente y almacena los datos idénticos una sola vez.",
-    "Ahorra espacio en disco con compresión nativa y deduplicación. Conserva todos los archivos, ábrelos normalmente y almacena los datos idénticos una sola vez.",
-    "Заощаджуйте місце на диску завдяки системному стисненню та дедуплікації. Зберігайте кожен файл, відкривайте його як завжди, а однакові дані файлів зберігайте лише один раз."
+  "908abca75d80": [
+    "DiskPress 能就地压缩文件，让内容相同的副本共享磁盘空间。无需手动解压，您就能用平时的应用打开和编辑文件。",
+    "DiskPress 能就地壓縮檔案，讓內容相同的副本共用磁碟空間。無須手動解壓縮，你就能用平常的 App 打開和編輯檔案。",
+    "DiskPress komprimiert Dateien direkt in ihren Ordnern. Identische Kopien teilen sich den Speicherplatz. Öffne und bearbeite sie in deinen gewohnten Apps, ohne etwas entpacken zu müssen.",
+    "DiskPress comprime los archivos sin moverlos y permite que las copias idénticas compartan espacio en disco. Ábrelos y edítalos en tus apps de siempre sin tener que descomprimir nada.",
+    "DiskPress comprime los archivos sin moverlos y permite que las copias idénticas compartan espacio en disco. Ábrelos y edítalos en tus apps habituales sin tener que descomprimir nada.",
+    "DiskPress стискає файли в їхніх папках і дає однаковим копіям змогу спільно використовувати місце на диску. Відкривайте й редагуйте файли у звичних програмах без розпакування."
   ],
   "8b6531a03169": [
     "了解如何节省空间",
@@ -63,13 +63,13 @@
     "La deduplicación comparte datos sin eliminar archivos.",
     "Дедуплікація забезпечує спільне використання даних без видалення файлів."
   ],
-  "39696a3b9ada": [
-    "DiskPress 不是重复文件删除工具。它保留两个文件，相同数据只存储一份，因此重复文件的这部分共享数据不再占用额外空间。已启用的保存位置之间的匹配文件使用{1}写入时复制的 APFS 克隆，而非硬链接{/1}。每个文件都保留原路径。编辑或删除其中一个不会改变另一个。",
-    "DiskPress 不是重複檔案刪除工具。它保留兩個檔案，相同資料只儲存一份，因此重複檔案的這部分共用資料不再占用額外空間。已啟用的已儲存位置之間的相符檔案使用{1}寫入時複製的 APFS 複製檔，而非硬連結{/1}。每個檔案都保留原路徑。編輯或刪除其中一個不會改變另一個。",
-    "DiskPress ist kein Programm zum Löschen doppelter Dateien. Es behält beide Dateien und speichert ihre identischen Daten nur einmal. Duplikate benötigen deshalb keinen zusätzlichen Platz für diese gemeinsam genutzten Daten. Übereinstimmungen zwischen aktivierten gespeicherten Speicherorten nutzen {1}APFS-Klone mit Copy-on-Write, keine Hardlinks{/1}. Jede Datei behält ihren Pfad. Das Bearbeiten oder Löschen einer Datei ändert die andere nicht.",
-    "DiskPress no elimina archivos duplicados. Conserva ambos archivos y almacena sus datos idénticos una sola vez, de modo que los duplicados no ocupan espacio adicional para esos datos compartidos. Las coincidencias entre ubicaciones guardadas habilitadas usan {1}clones APFS con copia en escritura, no enlaces duros{/1}. Cada archivo conserva su ruta. Editar o eliminar uno no cambia el otro.",
-    "DiskPress no elimina archivos duplicados. Conserva ambos archivos y almacena sus datos idénticos una sola vez, de modo que los duplicados no ocupan espacio adicional para esos datos compartidos. Las coincidencias entre ubicaciones guardadas activadas usan {1}clones APFS con copia en escritura, no enlaces duros{/1}. Cada archivo conserva su ruta. Editar o eliminar uno no cambia el otro.",
-    "DiskPress не є засобом видалення дублікатів. Він зберігає обидва файли, а їхні однакові дані записує лише один раз, тому дублікати не займають додаткового місця для цих спільних даних. Для збігів між увімкненими збереженими розташуваннями використовуються {1}клони APFS із копіюванням під час запису, а не жорсткі посилання{/1}. Кожен файл зберігає свій шлях. Редагування або видалення одного не змінює іншого."
+  "fd6db15ae5cf": [
+    "DiskPress 会在所有已保存并启用的位置中查找内容完全相同的文件。通过 {1}APFS 的写时复制克隆功能{/1}，这些文件就能共享数据，无需删除文件或创建硬链接。编辑或删除其中一份，不会影响其他副本。",
+    "DiskPress 會在所有已儲存並啟用的位置中找出內容完全相同的檔案。透過{1}採用寫入時複製技術的 APFS 複製檔{/1}，這些檔案就能共用資料，無須刪除檔案或建立硬連結。編輯或刪除其中一份，都不會影響其他副本。",
+    "DiskPress findet identische Dateien auch in verschiedenen aktivierten Speicherorten. Mit {1}APFS-Klonen nach dem Copy-on-Write-Prinzip{/1} teilen sie sich die Daten, ohne dass DiskPress Dateien löscht oder Hardlinks anlegt. Änderst oder löschst du eine Kopie, bleiben die anderen unverändert.",
+    "DiskPress busca archivos idénticos entre las ubicaciones guardadas que hayas activado. Los {1}clones de APFS con copia al escribir{/1} permiten que compartan datos sin eliminar archivos ni crear enlaces físicos. Si editas o eliminas una copia, las demás no cambian.",
+    "DiskPress busca archivos idénticos entre las ubicaciones guardadas que hayas activado. Los {1}clones de APFS con copia al escribir{/1} permiten que compartan datos sin borrar archivos ni crear enlaces físicos. Si editas o borras una copia, las demás no cambian.",
+    "DiskPress знаходить однакові файли в усіх увімкнених збережених розташуваннях. Завдяки {1}клонам APFS із копіюванням під час запису{/1} файли використовують спільні дані без видалення файлів чи створення жорстких посилань. Якщо змінити або видалити одну копію, решта залишаться без змін."
   ],
   "82305468ee24": [
     "适用于同一 APFS 卷上的兼容文件。文件元数据仍会占用一些空间。{1}了解多个位置如何协同工作{/1}。",
