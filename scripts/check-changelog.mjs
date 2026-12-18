@@ -12,6 +12,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', { timeZone: snapshot.disp
 const release120 = JSON.parse(readFileSync(new URL('./fixtures/changelog-1.2.0.json', import.meta.url), 'utf8'));
 const publishedHashes = JSON.parse(readFileSync(new URL('./fixtures/changelog-published-sections.json', import.meta.url), 'utf8'));
 const expectedIds = [
+    'v1-2-2', 'ios-v1-2-1',
     'v1-2-0', 'ios-v1-2-0',
     'v1-1-1', 'ios-v1-0-2', 'ios-v1-0-1', 'ios-v1-0-0', 'v1-0-8',
     'v1-0-7', 'v1-0-6', 'v1-0-5', 'v1-0-4', 'v1-0-3', 'v1-0-2', 'v1-0-1', 'v1-0-0',

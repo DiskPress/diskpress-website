@@ -1,11 +1,39 @@
 {
-  "retrievedOn": "2026-10-18",
+  "retrievedOn": "2026-12-18",
   "displayTimeZone": "America/Los_Angeles",
   "sources": {
     "mac": "https://apps.apple.com/us/app/diskpress/id6800504458",
     "ios": "https://apps.apple.com/us/app/diskpress-for-files/id6814957268"
   },
   "releases": [
+    {
+      "platform": "mac",
+      "version": "1.2.2",
+      "releasedAt": "2026-12-18T22:59:19Z",
+      "notes": [
+        "Faster compression, deduplication, and cleanup.",
+        "Reduced CPU usage in Low CPU mode.",
+        "Preview cleanup results before saving a profile.",
+        "Configure exclusions independently for cleanup, deduplication, and compression.",
+        "Built-in exclusions now allow deduplication by default.",
+        "Improved cleanup safety and regular expression validation.",
+        "Fixed automatic optimization failing to pause on battery.",
+        "Added a Finder Size Guide to help verify compression savings.",
+        "Added 20 new localizations, bringing the total to 27 languages and regional variants."
+      ]
+    },
+    {
+      "platform": "ios",
+      "version": "1.2.1",
+      "releasedAt": "2026-12-11T14:32:41Z",
+      "notes": [
+        "Preview cleanup before saving a rule. Choose a folder to see which files and folders would be removed and the total size of matching files. The preview leaves everything in place.",
+        "Choose what each exclusion protects. Set compression, deduplication and cleanup independently for each built-in file group, extension, wildcard or regular expression.",
+        "Built-in exclusions now skip compression and cleanup by default, so duplicate photos, videos, archives and databases remain eligible for deduplication. New custom rules protect against all three operations by default.",
+        "Renewing access to a folder now preserves its cleanup profile. Fixed an issue where closing the folder selection screen could cancel an unrelated shortcut.",
+        "Catch cleanup mistakes earlier. Invalid regular expressions now point to the line that needs fixing. Cleanup rechecks files before removal and stops if the active rules change."
+      ]
+    },
     {
       "platform": "mac",
       "version": "1.1.1",

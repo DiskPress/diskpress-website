@@ -3,6 +3,8 @@ import DocumentLayout from '../layouts/DocumentLayout.astro';
 import { APP_STORE_URL, IOS_APP_STORE_URL } from '../consts';
 
 const sections = [
+  { id: 'v1-2-2', label: 'Mac 1.2.2' },
+  { id: 'ios-v1-2-1', label: 'iOS 1.2.1' },
   { id: 'v1-2-0', label: 'Mac 1.2.0' },
   { id: 'ios-v1-2-0', label: 'iOS 1.2.0' },
   { id: 'v1-1-1', label: 'Mac 1.1.1' },
@@ -21,6 +23,32 @@ const sections = [
 ];
 ---
 <DocumentLayout title="Changelog" eyebrow="DiskPress changelog" heading="What's new in DiskPress" description="Release notes for DiskPress for Mac and DiskPress for Files for iPhone and iPad." sections={sections}>
+  <section id="v1-2-2" class="changelog-release">
+    <div class="changelog-release-heading"><p class="eyebrow">Latest Mac release</p><h2>DiskPress v1.2.2</h2><p class="fine">Mac - <time datetime="2026-12-18T22:59:19Z">December 18, 2026</time></p><p>Faster optimization, cleanup previews, and separate exclusions for each operation.</p></div>
+    <ul class="changelog-list">
+      <li>Faster compression, deduplication, and cleanup.</li>
+      <li>Reduced CPU usage in Low CPU mode.</li>
+      <li>Preview cleanup results before saving a profile.</li>
+      <li>Configure exclusions independently for cleanup, deduplication, and compression.</li>
+      <li>Built-in exclusions now allow deduplication by default.</li>
+      <li>Improved cleanup safety and regular expression validation.</li>
+      <li>Fixed automatic optimization failing to pause on battery.</li>
+      <li>Added a Finder Size Guide to help verify compression savings.</li>
+      <li>Added 20 new localizations, bringing the total to 27 languages and regional variants.</li>
+    </ul>
+    <p class="fine">Release notes from the <a href={APP_STORE_URL}>Mac App Store</a>.</p>
+  </section>
+  <section id="ios-v1-2-1" class="changelog-release">
+    <div class="changelog-release-heading"><h2>DiskPress for Files v1.2.1</h2><p class="fine">iPhone and iPad - <time datetime="2026-12-11T14:32:41Z">December 11, 2026</time></p><p>Cleanup previews, more flexible exclusions, and fixes for folder access and Shortcuts.</p></div>
+    <ul class="changelog-list">
+      <li>Preview cleanup before saving a rule. Choose a folder to see which files and folders would be removed and the total size of matching files. The preview leaves everything in place.</li>
+      <li>Choose what each exclusion protects. Set compression, deduplication and cleanup independently for each built-in file group, extension, wildcard or regular expression.</li>
+      <li>Built-in exclusions now skip compression and cleanup by default, so duplicate photos, videos, archives and databases remain eligible for deduplication. New custom rules protect against all three operations by default.</li>
+      <li>Renewing access to a folder now preserves its cleanup profile. Fixed an issue where closing the folder selection screen could cancel an unrelated shortcut.</li>
+      <li>Catch cleanup mistakes earlier. Invalid regular expressions now point to the line that needs fixing. Cleanup rechecks files before removal and stops if the active rules change.</li>
+    </ul>
+    <p class="fine">Release notes from the <a href={IOS_APP_STORE_URL}>App Store</a>.</p>
+  </section>
   <section id="v1-2-0" class="changelog-release">
     <div class="changelog-release-heading"><p class="eyebrow">Mac App Store</p><h2>DiskPress v1.2.0</h2><p>Cleanup profiles and a workflow for every location.</p></div>
     <ul class="changelog-list">
